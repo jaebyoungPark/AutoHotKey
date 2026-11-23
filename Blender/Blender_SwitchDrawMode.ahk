@@ -77,10 +77,10 @@ IsBlenderDrawMode()
 
 
 ;=========================
-; Sculpt / Texture Paint 모드에서만 작동
+; Sculpt / Texture Paint 모드 + 가상 잠금(isVirtualDown) ON 상태에서만 작동
 ;=========================
 
-#HotIf DrawModeHotkeysEnabled && IsBlenderDrawMode() && WinActive("ahk_exe blender.exe")
+#HotIf DrawModeHotkeysEnabled && !isVirtualDown && IsBlenderDrawMode() && WinActive("ahk_exe blender.exe")
 
 *$d::
 {
@@ -106,6 +106,15 @@ IsBlenderDrawMode()
 
     SendEvent("{Blind}{MButton Up}")
 }
+
+#z::
+{
+    Send "^i"
+    ToolTip "Mask Invert (Ctrl + I)"
+    SetTimer () => ToolTip(), -500
+}
+
+#HotIf
 
 #HotIf
 

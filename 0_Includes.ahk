@@ -3,10 +3,10 @@
 
 
 ;#Include 0_NumAndNumpadLauncher_UEFN.ahk
-;#Include 0_NumAndNumpadLauncher_UEFN_v2.ahk
+#Include 0_NumAndNumpadLauncher_UEFN_v2.ahk
 
 ;#Include 0_NumAndNumpadLauncher_Blender.ahk
-#Include 0_NumAndNumpadLauncher_Blender_v2.ahk
+;#Include 0_NumAndNumpadLauncher_Blender_v2.ahk
 
 ;#Include 0_NumAndNumpadLauncher_STT.ahk
 
@@ -18,6 +18,8 @@
 ;======================================
 
 #Include PowerSavingMode.ahk
+
+#Include InUdemy_SpacebarToLButton.ahk
 
 ;======================================
 ;Test
@@ -79,7 +81,8 @@
 #Include Blender/Blender_XP-Pen_Binding.ahk
 #Include Blender/Blender_Orthographic.ahk
 #Include Blender/Blender_CursorToMiddle.ahk
-#Include Blender/Blender_DragBeyondEdge.ahk
+#Include Blender/Blender_ToggleOpentTablet_Mode.ahk
+
 
 #Include RCtrl.ahk
 

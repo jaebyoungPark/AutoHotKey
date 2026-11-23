@@ -1,3 +1,6 @@
+#Requires AutoHotkey v2.0
+#SingleInstance Force
+
 Numpad4::
 {
     Send "{Left}"
@@ -12,12 +15,12 @@ Numpad6::
     SetTimer () => ToolTip(), -500
 }
 
-Numpad1::
-{
-    Send "^+a"
-    ToolTip "CSA"
-    SetTimer () => ToolTip(), -500
-}
+;Numpad1::
+;{
+;    Send "^+a"
+;    ToolTip "CSA"
+;    SetTimer () => ToolTip(), -500
+;}
 
 Numpad8::
 {

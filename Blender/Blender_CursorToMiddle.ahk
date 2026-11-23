@@ -1,5 +1,5 @@
 ﻿#Requires AutoHotkey v2.0
-
+#SingleInstance Force
 ;파일명 : Blender_CursorToMiddle.ahk 
 
 ; 모니터별 DPI 배율을 반영하도록 설정

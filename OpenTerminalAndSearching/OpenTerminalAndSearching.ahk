@@ -1,4 +1,4 @@
-﻿```ahk
+﻿
 #Requires AutoHotkey v2.0
 
 ; 파일명 : OpenTerminalAndSearching.ahk
@@ -8,7 +8,7 @@
 ; ============================================================
 
 ; 🔍 찾고 싶은 키워드
-kw := "#e"
+kw := "spacebar"
 
 ; PowerShell 문자열 내에서 홑따옴표(')가 충돌하지 않도록
 ; 두 개('')로 치환하여 이스케이프 처리
@@ -158,4 +158,3 @@ psCommand := "powershell.exe -NoExit -Command `"cd '" TargetDir "'; "
 Run(psCommand)
 
 ExitApp()
-```
