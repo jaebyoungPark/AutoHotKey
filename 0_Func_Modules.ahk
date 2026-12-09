@@ -42,8 +42,8 @@ ActivateOrCycleEx(searchTitle, runCommand := "", cycleTabIfSingle := false) {
 
         if (myToken != actionToken)
             return
-        ToolTip("⚠️ 창을 찾을 수 없거나 실행에 실패했습니다.`n조건: " . searchTitle)
-        SetTimer(() => ToolTip(), -3000)
+        
+        SetTimer(() => ToolTip(), -300)
         return
     }
 
@@ -248,7 +248,11 @@ CapsCombo() {
 
     if (!capsComboUsed) {
         capsComboUsed := true
-        SetCapsLockState(capsPrev)
+        if (capsPrev) {
+            SetCapsLockState(false)   ; 시작할 때 켜져 있었으면 숫자를 누를 때 끔
+        } else {
+            SetCapsLockState(false)   ; 시작할 때 꺼져 있었으면 그대로 끔 유지
+        }
     }
 }
 

@@ -222,10 +222,34 @@ Numpad2:: {
     }
 }
 
+;3::
+;Numpad3:: {
+;    CapsCombo()
+;    ActivateOrCycleEx("Patreon ahk_exe chrome.exe", 'chrome.exe --new-window "https://www.patreon.com/DruidMechanics/posts/s2-l8-tuples-167235312?collection=2331829"', false)
+;}
+
+
 3::
 Numpad3:: {
+    global actionToken
     CapsCombo()
-    ActivateOrCycleEx("Patreon ahk_exe chrome.exe", 'chrome.exe --new-window "https://www.patreon.com/DruidMechanics/posts/s2-l8-tuples-167235312?collection=2331829"', false)
+    myToken := actionToken
+
+    ActivateOrCycleEx(
+        "Udemy ahk_exe chrome.exe",
+        'chrome.exe --new-window "https://www.udemy.com/course/blender-to-unreal-engine-character-creation/learn/lecture/41784606#overview"',
+        true
+    )
+
+    ; 그 사이 다른 CapsLock 조합이 눌렸다면 마우스 이동 취소
+    if (myToken != actionToken)
+        return
+
+    ; 활성화된 Udemy 창의 중앙으로 마우스 이동
+    ;hwnd := WinExist("A")
+    ;WinGetPos(&x, &y, &w, &h, "ahk_id " hwnd)
+    ;CoordMode("Mouse", "Screen")
+    ;DllCall("SetCursorPos", "Int", x + w / 2, "Int", y + h / 2)
 }
 
 4::

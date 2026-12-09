@@ -36,8 +36,8 @@ DebugRightCtrlMsg(msg)
 
 0::
 {
-    DebugRightCtrlMsg("Numpad0 입력됨")
-    Send "{Numpad0}"
+    DebugRightCtrlMsg("Ctrl + Numpad0 입력됨")
+    Send "{LCtrl Down}{Numpad0}{LCtrl Up}"
 }
 
 #HotIf

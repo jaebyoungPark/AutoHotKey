@@ -12,11 +12,15 @@ global unrealExes
 
 HandleCtrlAltShiftP()
 {
-    global unrealExes ; ◀ main.ahk에 있는 전역 변수를 함수 안으로 가져옴
+    global unrealExes
     start := A_TickCount
-    
-    ; ⚡ 반응성 개선: 200ms 동안만 P 키가 떼어지기를 기다립니다 (블로킹 방지)
-    isReleased := KeyWait("p", "T0.2")
+
+    ; p 키가 실제로 눌려 있을 때만 최대 200ms 떼어짐 대기
+    if GetKeyState("p", "P") {
+        isReleased := KeyWait("p", "T0.2")
+    } else {
+        isReleased := true
+    }
     elapsed := A_TickCount - start
 
     ; 🔍 마우스 커서 아래에 있는 창의 ID(Hwnd)와 타이틀을 정확히 가져옴
@@ -27,19 +31,19 @@ HandleCtrlAltShiftP()
         title := ""
     }
 
-; [최우선] 200ms 미만으로 짧게 뗐을 때 -> 가상 잠금 즉시 토글
-if (
-    elapsed < 200
-    && isReleased
-    && !InStr(title, "Udemy")
-    && !InStr(title, "YouTube")
-    && !InStr(title, "블렌더")
-    && !InStr(title, "콜로소")
-    && !WinActive("ahk_exe GOM64.EXE")
-) {
-    ToggleVirtualLock()
-    return
-}
+    ; [최우선] 짧게 뗐을 때 -> 가상 잠금 즉시 토글 (경계값 230ms로 여유 확보)
+    if (
+        elapsed < 230
+        && isReleased
+        && !InStr(title, "Udemy")
+        && !InStr(title, "YouTube")
+        && !InStr(title, "블렌더")
+        && !InStr(title, "콜로소")
+        && !WinActive("ahk_exe GOM64.EXE")
+    ) {
+        ToggleVirtualLock()
+        return
+    }
 
 ; [1] GOM64
 if WinActive("ahk_exe GOM64.EXE") {

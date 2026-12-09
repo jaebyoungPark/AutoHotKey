@@ -145,11 +145,11 @@
             "Enable": true
           },
           {
-            "Path": "OpenTabletDriver.Desktop.Binding.KeyBinding",
+            "Path": "OpenTabletDriver.Desktop.Binding.MouseButtonBinding",
             "Settings": [
               {
-                "Property": "Key",
-                "Value": "F14"
+                "Property": "Button",
+                "Value": "Middle"
               }
             ],
             "Enable": true

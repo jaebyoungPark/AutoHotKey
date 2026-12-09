@@ -192,17 +192,17 @@ Numpad2:: {
         WinActivate("ahk_exe UnrealEditor.exe")
 }
 
-;3::
-;Numpad3:: {
-;    CapsCombo()
-;    OpenSite("3", "YouTube", "https://www.youtube.com/")
-;}
-
 3::
 Numpad3:: {
     CapsCombo()
-    OpenSite("3", "Udemy|유데미", "https://www.udemy.com/")
+    OpenSite("3", "YouTube", "https://www.youtube.com/")
 }
+
+;3::
+;Numpad3:: {
+;    CapsCombo()
+;    OpenSite("3", "Udemy|유데미", "https://www.udemy.com/")
+;}
 
 4::
 Numpad4:: {

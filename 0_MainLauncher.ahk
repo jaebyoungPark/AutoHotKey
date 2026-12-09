@@ -5,50 +5,41 @@ SetWorkingDir A_ScriptDir
 
 MainRunning := false
 
-; 파일 경로
-MainPath := A_ScriptDir "\0_Main.ahk"
-NumpadPath := A_ScriptDir "\0_Ctrl_With_Numpad.ahk"
+; =========================================================
+; 여기 목록만 추가 / 삭제 / 수정하면 됩니다.
+; =========================================================
+TargetScripts := [
+    A_ScriptDir "\0_Main.ahk",
+    ;A_ScriptDir "\0_Ctrl_With_Numpad.ahk",
+    A_ScriptDir "\0_Udemy_PlayMousePosition.ahk"
+]
 
 soundDir := A_ScriptDir "\Sounds\"
-soundFile := soundDir "notify_Amplified.wav"
+startSoundFile := soundDir "notify_Amplified.wav"
+stopSoundFile  := soundDir "Windows Critical Stop_Amplified.wav"
 
 ; 사운드 파일 확인
-if !FileExist(soundFile)
+if !FileExist(startSoundFile)
 {
-    MsgBox "사운드 파일을 찾을 수 없습니다!`n" soundFile, "파일 경로 오류", "Icon!"
+    MsgBox "사운드 파일을 찾을 수 없습니다!`n" startSoundFile, "파일 경로 오류", "Icon!"
 }
 
 ; ---------------------------------------------------------
 ; 자동 실행
 ; ---------------------------------------------------------
-
-if FileExist(MainPath) && FileExist(NumpadPath)
+if StartTargetScripts(TargetScripts, startSoundFile)
 {
-    SoundPlay soundFile
-
-    Run MainPath
-    Run NumpadPath
-
     MainRunning := true
-
-    ToolTip "LAUNCHER START: MAIN + NUMPAD ON"
+    ToolTip "LAUNCHER START: SCRIPTS ON"
     SetTimer () => ToolTip(), -1500
-}
-else
-{
-    MsgBox "실행 파일을 찾을 수 없습니다.`nMain: " MainPath "`nNumpad: " NumpadPath, "경로 오류", "Icon!"
 }
 
 ; ---------------------------------------------------------
 ; F12 단축키
 ; ---------------------------------------------------------
-
 $F12::
 {
-    global MainRunning
-    global MainPath
-    global NumpadPath
-    global soundDir
+    global MainRunning, TargetScripts, startSoundFile, stopSoundFile
 
     KeyReleased := KeyWait("F12", "T0.4")
 
@@ -63,42 +54,69 @@ $F12::
         if (!MainRunning)
         {
             ; OFF -> ON
-
-            if FileExist(MainPath) && FileExist(NumpadPath)
+            if StartTargetScripts(TargetScripts, startSoundFile)
             {
-                SoundPlay soundDir "notify_Amplified.wav"
-
-                Run MainPath
-                Run NumpadPath
-
                 MainRunning := true
-
-                ToolTip "MAIN + NUMPAD ON"
+                ToolTip "SCRIPTS ON"
                 SetTimer () => ToolTip(), -1200
-            }
-            else
-            {
-                MsgBox "실행 파일을 찾을 수 없습니다."
             }
         }
         else
         {
             ; ON -> OFF
-
-            SoundPlay soundDir "Windows Critical Stop_Amplified.wav"
-
-            DetectHiddenWindows true
-            SetTitleMatchMode 2
-
-            WinClose "0_Main.ahk ahk_class AutoHotkey"
-            WinClose "0_Ctrl_With_Numpad.ahk ahk_class AutoHotkey"
-
+            StopTargetScripts(TargetScripts, stopSoundFile)
             MainRunning := false
-
-            ToolTip "MAIN + NUMPAD OFF"
+            ToolTip "SCRIPTS OFF"
             SetTimer () => ToolTip(), -1200
         }
 
         KeyWait "F12"
+    }
+}
+
+; ---------------------------------------------------------
+; 공통 제어 함수 (경로가 늘어나도 수정 불필요)
+; ---------------------------------------------------------
+StartTargetScripts(scriptList, soundPath)
+{
+    missingList := ""
+
+    for scriptPath in scriptList
+    {
+        if !FileExist(scriptPath)
+        {
+            missingList .= (missingList != "" ? "`n" : "") scriptPath
+        }
+    }
+
+    if (missingList != "")
+    {
+        MsgBox "실행 파일을 찾을 수 없습니다.`n`n" missingList, "경로 오류", "Icon!"
+        return false
+    }
+
+    if FileExist(soundPath)
+        SoundPlay soundPath
+
+    for scriptPath in scriptList
+    {
+        Run scriptPath
+    }
+
+    return true
+}
+
+StopTargetScripts(scriptList, soundPath)
+{
+    if FileExist(soundPath)
+        SoundPlay soundPath
+
+    DetectHiddenWindows true
+    SetTitleMatchMode 2
+
+    for scriptPath in scriptList
+    {
+        SplitPath scriptPath, &fileName
+        WinClose fileName " ahk_class AutoHotkey"
     }
 }

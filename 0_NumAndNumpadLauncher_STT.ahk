@@ -187,13 +187,45 @@ Numpad1:: {
     ActivateOrCycleEx("ahk_exe i)blender.exe ahk_class GHOST_WindowClass", "blender.exe", false)
 }
 
+;2::
+;Numpad2:: {
+;    CapsCombo()
+;
+;    if WinExist("ahk_exe Adobe Substance 3D Painter.exe")
+;        WinActivate("ahk_exe Adobe Substance 3D Painter.exe")
+;}
+
 2::
 Numpad2:: {
     CapsCombo()
-
-    if WinExist("ahk_exe Adobe Substance 3D Painter.exe")
-        WinActivate("ahk_exe Adobe Substance 3D Painter.exe")
+    ActivateOrCycleEx("ahk_exe Adobe Substance 3D Painter.exe", "Adobe Substance 3D Painter.exe", false)
 }
+
+
+;3::
+;Numpad3:: {
+;    global actionToken
+;    CapsCombo()
+;    myToken := actionToken
+;
+;    ActivateOrCycleEx(
+;        "Patreon ahk_exe chrome.exe",
+;        'chrome.exe --new-window "https://www.patreon.com/collection/1283273?view=expanded"',
+;		
+;        true
+;    )
+;
+;    ; 그 사이 다른 CapsLock 조합이 눌렸다면 마우스 이동 취소
+;    if (myToken != actionToken)
+;        return
+;
+;    ; 활성화된 Patreon 창의 중앙으로 마우스 이동
+;    hwnd := WinExist("A")
+;    WinGetPos(&x, &y, &w, &h, "ahk_id " hwnd)
+;    CoordMode("Mouse", "Screen")
+;    DllCall("SetCursorPos", "Int", x + w / 2, "Int", y + h / 2)
+;}
+
 
 3::
 Numpad3:: {
@@ -202,8 +234,8 @@ Numpad3:: {
     myToken := actionToken
 
     ActivateOrCycleEx(
-        "Patreon ahk_exe chrome.exe",
-        'chrome.exe --new-window "https://www.patreon.com/collection/1283273?view=expanded"',
+        "Udemy ahk_exe chrome.exe",
+        'chrome.exe --new-window "https://www.udemy.com/course/blender-to-unreal-engine-character-creation/learn/lecture/41784606#overview"',
         true
     )
 
@@ -211,11 +243,11 @@ Numpad3:: {
     if (myToken != actionToken)
         return
 
-    ; 활성화된 Patreon 창의 중앙으로 마우스 이동
-    hwnd := WinExist("A")
-    WinGetPos(&x, &y, &w, &h, "ahk_id " hwnd)
-    CoordMode("Mouse", "Screen")
-    DllCall("SetCursorPos", "Int", x + w / 2, "Int", y + h / 2)
+    ; 활성화된 Udemy 창의 중앙으로 마우스 이동
+    ;hwnd := WinExist("A")
+    ;WinGetPos(&x, &y, &w, &h, "ahk_id " hwnd)
+    ;CoordMode("Mouse", "Screen")
+    ;DllCall("SetCursorPos", "Int", x + w / 2, "Int", y + h / 2)
 }
 
 4::
@@ -263,7 +295,7 @@ Numpad0:: {
 F1:: {
     CapsCombo()
     ToolTip("🦴 RigPractice.blend")
-    SetTimer(() => ToolTip(), -1000)
+    SetTimer(() => ToolTip(), -100)
     Run('"E:\Programs\blender.exe" "G:\AllBlender\RigPractice.blend"')
 }
 

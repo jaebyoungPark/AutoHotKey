@@ -2,7 +2,7 @@
 #SingleInstance Force
 
 TargetDir := "E:\Programs\MyGits\AutoHotKey\Auto_HotKey"
-kw := "CSA"
+kw := "num1"
 safeKw := StrReplace(kw, "'", "''")
 
 psCommand := "powershell.exe -NoExit -Command `""

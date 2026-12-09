@@ -3,14 +3,14 @@
 
 Numpad4::
 {
-    Send "{Left}"
+    Send "{Left 2}"
     ToolTip "←"
     SetTimer () => ToolTip(), -500
 }
 
 Numpad6::
 {
-    Send "{Right}"
+    Send "{Right 2}"
     ToolTip "→"
     SetTimer () => ToolTip(), -500
 }
@@ -27,7 +27,7 @@ Numpad8::
     if InStr(WinGetTitle("A"), "Udemy")
         Send "+{Right}"
     else
-        Send "+'"
+        Send "Udemy:스피드업"
 
     ToolTip "→"
     SetTimer () => ToolTip(), -500
@@ -35,8 +35,12 @@ Numpad8::
 
 Numpad2::
 {
-    Send "+l"
-    ToolTip "L"
+    if InStr(WinGetTitle("A"), "Udemy")
+        Send "+{Left}"
+    else
+        Send "+l"
+
+    ToolTip "Udemy:스피드다운"
     SetTimer () => ToolTip(), -500
 }
 

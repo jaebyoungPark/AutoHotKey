@@ -2,20 +2,19 @@
 #SingleInstance Force
 #HotIf WinActive("ahk_exe explorer.exe")
 
-; Ctrl + Shift + Z
 ^+z:: {
-    Click()
-    Sleep(50)
-
     filePath := GetSelectedFile()
+
     if (filePath = "")
         return
+
     if InStr(FileGetAttrib(filePath), "D")
         return
 
     SplitPath(filePath, &fileName)
 
     notepadPath := FindNotepadPP()
+
     if (notepadPath = "") {
         ToolTip("Notepad++ 경로를 찾을 수 없습니다.")
         SetTimer(() => ToolTip(), -2000)
@@ -63,8 +62,12 @@ GetSelectedFile() {
     try {
         for window in ComObject("Shell.Application").Windows {
             if (window.hwnd == activeHwnd) {
-                for item in window.Document.SelectedItems
-                    return item.Path
+                selectedItems := window.Document.SelectedItems
+
+                if (selectedItems.Count = 0)
+                    return ""
+
+                return selectedItems.Item(selectedItems.Count - 1).Path
             }
         }
     }
