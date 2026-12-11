@@ -71,7 +71,7 @@ ActivateOrCycleEx(searchTitle, runCommand := "", cycleTabIfSingle := false) {
         }
     }
 
-    ; CASE 3: 대상 창 활성화
+; CASE 3: 대상 창 활성화
     targetHwnd := windows[currentIndex]
 
     try {
@@ -81,18 +81,16 @@ ActivateOrCycleEx(searchTitle, runCommand := "", cycleTabIfSingle := false) {
         if (myToken != actionToken)
             return
         WinActivate("ahk_id " targetHwnd)
-        WinWaitActive("ahk_id " targetHwnd, , 0.3)
-
-        if (myToken != actionToken)
-            return
-
-        if (!WinActive("ahk_id " targetHwnd)) {
+        if !WinWaitActive("ahk_id " targetHwnd, , 0.6) {
+            if (myToken != actionToken)
+                return
             WinSetAlwaysOnTop(1, "ahk_id " targetHwnd)
-            Sleep 30
+            Sleep 40
             WinSetAlwaysOnTop(0, "ahk_id " targetHwnd)
             if (myToken != actionToken)
                 return
             WinActivate("ahk_id " targetHwnd)
+            WinWaitActive("ahk_id " targetHwnd, , 0.4)
         }
 
         ; 크롬 창 복원 후 검은 화면 방지 (바탕화면 경유 + 투명도 254)

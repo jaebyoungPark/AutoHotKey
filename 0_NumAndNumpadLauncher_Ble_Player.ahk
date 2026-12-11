@@ -162,14 +162,13 @@ NumpadMult:: {
 ; ==================================================
 *CapsLock:: {
     global capsComboUsed, capsHeld, capsPrev
-    if capsHeld          ; 키 반복 입력 무시
+    SetTimer(CheckAndTurnOffCapsLock, 0)
+    if capsHeld
         return
     capsHeld := true
     capsComboUsed := false
     capsPrev := GetKeyState("CapsLock", "T")
-    SetCapsLockState(!capsPrev)     ; 누르는 즉시 토글
-
-    SetTimer(CheckAndTurnOffCapsLock, 0)
+    SetCapsLockState(!capsPrev)
 }
 
 *CapsLock up:: {
@@ -193,10 +192,15 @@ Numpad2:: {
         WinActivate("ahk_exe UnrealEditor.exe")
 }
 
+;3::
+;Numpad3:: {
+;    CapsCombo()
+;    ActivateOrCycleEx("ahk_class GomPlayerPlus64_3.x ahk_exe GOM64.EXE", "GOM64.EXE", false)
+;}
 3::
 Numpad3:: {
     CapsCombo()
-    ActivateOrCycleEx("ahk_class GomPlayerPlus64_3.x ahk_exe GOM64.EXE", "GOM64.EXE", false)
+    ActivateOrCycleEx("ahk_class PotPlayer64 ahk_exe PotPlayer64.exe", "PotPlayer64.exe", false)
 }
 
 4::

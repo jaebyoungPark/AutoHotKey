@@ -40,9 +40,21 @@ HandleCtrlAltShiftP()
         && !InStr(title, "블렌더")
         && !InStr(title, "콜로소")
         && !WinActive("ahk_exe GOM64.EXE")
+        && !WinActive("ahk_class PotPlayer64")
+        && !WinActive("ahk_exe PotPlayer64.exe")
     ) {
         ToggleVirtualLock()
         return
+    }
+
+    ; [PotPlayer64] c 두 번 입력
+    if (WinActive("ahk_class PotPlayer64") || WinActive("ahk_exe PotPlayer64.exe")) {
+        if (elapsed < 250) {
+            SendInput "cc"
+            ToolTip "▶ PotPlayer: cc"
+            SetTimer(() => ToolTip(), -700)
+            return
+        }
     }
 
 ; [1] GOM64
@@ -140,6 +152,16 @@ elapsed := A_TickCount - start
 
 ; 마우스 커서 아래 창의 HWND 획득
 MouseGetPos ,, &mouseHwnd
+
+; [PotPlayer64] x 두 번 입력
+if (WinActive("ahk_class PotPlayer64") || WinActive("ahk_exe PotPlayer64.exe")) {
+    if (elapsed < 250) {
+        SendInput "xx"
+        ToolTip "◀ PotPlayer: xx"
+        SetTimer(() => ToolTip(), -700)
+        return
+    }
+}
 
 ; [1] GOM64
 if WinActive("ahk_exe GOM64.EXE") {
