@@ -3,26 +3,32 @@
 
 SetTitleMatchMode 2
 
-#HotIf WinActive("Course: Blender to Unreal Engine Character Creation ahk_exe chrome.exe")
+#HotIf WinActive("ahk_exe chrome.exe") && InStr(WinGetTitle("A"), "Udemy")
 
 $Space::
 {
     CoordMode "Mouse", "Screen"
 
-    ; 현재 마우스 위치 저장
     MouseGetPos &oldX, &oldY
 
-    ; 마우스 이동 잠금
+    ; 현재 마우스가 위치한 모니터 확인
+    MonitorGet MonitorGetPrimary(), &left, &top, &right, &bottom
+
+    Loop MonitorGetCount()
+    {
+        MonitorGet A_Index, &left, &top, &right, &bottom
+
+        if (oldX >= left && oldX < right && oldY >= top && oldY < bottom)
+            break
+    }
+
     BlockInput "MouseMove"
 
-    ; Udemy 재생 / 일시정지 클릭
-    MouseMove 22, 1058, 0
+    MouseMove left + 22, top + 1058, 0
     Click "Left"
 
-    ; 기존 마우스 위치로 복귀
     MouseMove oldX, oldY, 0
 
-    ; 마우스 이동 잠금 해제
     BlockInput "MouseMoveOff"
 
     ToolTip "Udemy 재생 / 일시정지"

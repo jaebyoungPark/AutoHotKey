@@ -210,17 +210,24 @@ Numpad1:: {
     ActivateUnrealClean("ahk_exe (UnrealEditor|UE4Editor|UnrealEditorFortnite-Win64-Shipping)\.exe")
 }
 
+;2::
+;Numpad2:: {
+;    CapsCombo()
+;    if (ProcessExist("Code.exe") || ProcessExist("code.exe")) {
+;        if hwnd := WinExist("ahk_exe Code.exe") {
+;            if (WinGetMinMax("ahk_id " hwnd) = -1)
+;                WinRestore("ahk_id " hwnd)
+;            WinActivate("ahk_id " hwnd)
+;        }
+;    }
+;}
+
 2::
 Numpad2:: {
     CapsCombo()
-    if (ProcessExist("Code.exe") || ProcessExist("code.exe")) {
-        if hwnd := WinExist("ahk_exe Code.exe") {
-            if (WinGetMinMax("ahk_id " hwnd) = -1)
-                WinRestore("ahk_id " hwnd)
-            WinActivate("ahk_id " hwnd)
-        }
-    }
+    ActivateOrCycleEx("ahk_exe i)blender.exe ahk_class GHOST_WindowClass", "blender.exe", false)
 }
+
 
 ;3::
 ;Numpad3:: {
