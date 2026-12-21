@@ -201,32 +201,63 @@ NumpadMult:: {
     capsHeld := false
     SetTimer(CheckAndTurnOffCapsLock, 250)
 }
-
-#HotIf GetKeyState("CapsLock", "P")
+; UEFN 및 일반 Unreal Editor
+#HotIf capsHeld
 
 1::
 Numpad1:: {
-    CapsCombo()
-    ActivateUnrealClean("ahk_exe (UnrealEditor|UE4Editor|UnrealEditorFortnite-Win64-Shipping)\.exe")
+CapsCombo()
+ToolTip("Unreal Editor")
+SetTimer(() => ToolTip(), -300)
+
+; UEFN이 실행 중이면 UEFN 활성화
+if WinExist("ahk_exe UnrealEditorFortnite-Win64-Shipping.exe") {
+    ActivateUnrealClean("ahk_exe UnrealEditorFortnite-Win64-Shipping.exe")
+}
+; 일반 Unreal Editor가 실행 중이면 활성화
+else if WinExist("ahk_exe UnrealEditor.exe") {
+    ActivateUnrealClean("ahk_exe UnrealEditor.exe")
 }
 
-;2::
-;Numpad2:: {
+}
+
+#HotIf
+
+#HotIf GetKeyState("CapsLock", "P")
+
+; CapsLock + 1 : UEFN
+;1::
+;Numpad1:: {
 ;    CapsCombo()
-;    if (ProcessExist("Code.exe") || ProcessExist("code.exe")) {
-;        if hwnd := WinExist("ahk_exe Code.exe") {
-;            if (WinGetMinMax("ahk_id " hwnd) = -1)
-;                WinRestore("ahk_id " hwnd)
-;            WinActivate("ahk_id " hwnd)
-;        }
-;    }
+;    ToolTip("UEFN")
+;    SetTimer(() => ToolTip(), -300)
+;    ActivateUnrealClean("ahk_exe UnrealEditorFortnite-Win64-Shipping.exe")
 ;}
 
 2::
 Numpad2:: {
     CapsCombo()
-    ActivateOrCycleEx("ahk_exe i)blender.exe ahk_class GHOST_WindowClass", "blender.exe", false)
+
+    ; VS Code
+    if hwnd := WinExist("ahk_exe Code.exe") {
+        if (WinGetMinMax("ahk_id " hwnd) = -1)
+            WinRestore("ahk_id " hwnd)
+        WinActivate("ahk_id " hwnd)
+    }
+
+    ; Visual Studio
+    else if hwnd := WinExist("ahk_exe devenv.exe") {
+        if (WinGetMinMax("ahk_id " hwnd) = -1)
+            WinRestore("ahk_id " hwnd)
+        WinActivate("ahk_id " hwnd)
+    }
 }
+
+;2::
+;Numpad2:: {
+;    CapsCombo()
+;    ActivateOrCycleEx("ahk_exe i)blender.exe ahk_class GHOST_WindowClass", "blender.exe", false)
+;}
 
 
 ;3::
@@ -242,11 +273,11 @@ Numpad3:: {
     CapsCombo()
     myToken := actionToken
 
-    ActivateOrCycleEx(
-        "Udemy ahk_exe chrome.exe",
-        'chrome.exe --new-window "https://www.udemy.com/course/blender-to-unreal-engine-character-creation/learn/lecture/41784606#overview"',
-        true
-    )
+ActivateOrCycleEx(
+"Udemy ahk_exe chrome.exe",
+'chrome.exe --new-window "https://www.udemy.com/"',
+true
+)
 
     ; 그 사이 다른 CapsLock 조합이 눌렸다면 마우스 이동 취소
     if (myToken != actionToken)
@@ -301,13 +332,20 @@ Numpad0:: {
     WinMinimize("A")
 }
 
+;F1:: {
+;    CapsCombo()
+;    if hwnd := WinExist("ahk_exe FortniteClient-Win64-Shipping.exe") {
+;        if (WinGetMinMax("ahk_id " hwnd) = -1)
+;            WinRestore("ahk_id " hwnd)
+;        WinActivate("ahk_id " hwnd)
+;    }
+;}
+; CapsLock + F1 : Fortnite
 F1:: {
     CapsCombo()
-    if hwnd := WinExist("ahk_exe FortniteClient-Win64-Shipping.exe") {
-        if (WinGetMinMax("ahk_id " hwnd) = -1)
-            WinRestore("ahk_id " hwnd)
-        WinActivate("ahk_id " hwnd)
-    }
+    ToolTip("Fortnite")
+    SetTimer(() => ToolTip(), -300)
+    ActivateUnrealClean("ahk_exe FortniteClient-Win64-Shipping.exe")
 }
 
 SC029:: {
