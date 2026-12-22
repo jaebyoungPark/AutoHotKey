@@ -235,8 +235,16 @@ ActivateUnrealClean(searchTitle) {
 ; ==================================================
 ; [함수 7] 개발 환경 판별
 ; ==================================================
-IsDevEnvironment() => (WinActive("ahk_exe UE4Editor.exe") || WinActive("ahk_exe UnrealEditor.exe") || WinActive("ahk_exe UnrealEditorFortnite-Win64-Shipping.exe") || InStr(WinGetTitle("A"), "Unreal Editor") || WinActive("ahk_class UnrealWindow") || WinActive("ahk_exe devenv.exe") || WinActive("ahk_exe code.exe"))
-
+IsDevEnvironment() => (
+    WinActive("ahk_exe UE4Editor.exe")
+    || WinActive("ahk_exe UnrealEditor.exe")
+    || WinActive("ahk_exe UnrealEditorFortnite-Win64-Shipping.exe")
+    || InStr(WinGetTitle("A"), "Unreal Editor")
+    || WinActive("ahk_class UnrealWindow")
+    || WinActive("ahk_exe devenv.exe")
+    || WinActive("ahk_exe Code.exe")
+    || WinActive("ahk_exe rider64.exe")
+)
 ; ==================================================
 ; [함수 8] CapsLock 조합 키 처리
 ; ==================================================

@@ -206,19 +206,22 @@ NumpadMult:: {
 
 1::
 Numpad1:: {
-CapsCombo()
-ToolTip("Unreal Editor")
-SetTimer(() => ToolTip(), -300)
+    CapsCombo()
+    ToolTip("Unreal Editor")
+    SetTimer(() => ToolTip(), -300)
 
-; UEFN이 실행 중이면 UEFN 활성화
-if WinExist("ahk_exe UnrealEditorFortnite-Win64-Shipping.exe") {
-    ActivateUnrealClean("ahk_exe UnrealEditorFortnite-Win64-Shipping.exe")
-}
-; 일반 Unreal Editor가 실행 중이면 활성화
-else if WinExist("ahk_exe UnrealEditor.exe") {
-    ActivateUnrealClean("ahk_exe UnrealEditor.exe")
-}
-
+    ; UEFN이 실행 중이면 UEFN 활성화
+    if WinExist("ahk_exe UnrealEditorFortnite-Win64-Shipping.exe") {
+        ActivateUnrealClean("ahk_exe UnrealEditorFortnite-Win64-Shipping.exe")
+    }
+    ; DebugGame 빌드가 실행 중이면 활성화
+    else if WinExist("ahk_exe UnrealEditor-Win64-DebugGame.exe") {
+        ActivateUnrealClean("ahk_exe UnrealEditor-Win64-DebugGame.exe")
+    }
+    ; 일반 Unreal Editor가 실행 중이면 활성화
+    else if WinExist("ahk_exe UnrealEditor.exe") {
+        ActivateUnrealClean("ahk_exe UnrealEditor.exe")
+    }
 }
 
 #HotIf
@@ -236,21 +239,40 @@ else if WinExist("ahk_exe UnrealEditor.exe") {
 
 2::
 Numpad2:: {
-    CapsCombo()
+CapsCombo()
 
-    ; VS Code
-    if hwnd := WinExist("ahk_exe Code.exe") {
-        if (WinGetMinMax("ahk_id " hwnd) = -1)
-            WinRestore("ahk_id " hwnd)
-        WinActivate("ahk_id " hwnd)
-    }
+windows := []
 
-    ; Visual Studio
-    else if hwnd := WinExist("ahk_exe devenv.exe") {
-        if (WinGetMinMax("ahk_id " hwnd) = -1)
-            WinRestore("ahk_id " hwnd)
-        WinActivate("ahk_id " hwnd)
+; 실행 중인 IDE 창 수집
+for exe in ["Code.exe", "devenv.exe", "rider64.exe"] {
+    for hwnd in WinGetList("ahk_exe " exe) {
+        windows.Push(hwnd)
     }
+}
+
+if (windows.Length = 0)
+    return
+
+; 현재 활성 창 확인
+current := WinExist("A")
+nextIndex := 1
+
+; 현재 창 다음에 있는 창 선택
+for index, hwnd in windows {
+    if (hwnd = current) {
+        nextIndex := Mod(index, windows.Length) + 1
+        break
+    }
+}
+
+; 선택한 창 활성화
+target := windows[nextIndex]
+
+if (WinGetMinMax("ahk_id " target) = -1)
+    WinRestore("ahk_id " target)
+
+WinActivate("ahk_id " target)
+
 }
 
 ;2::

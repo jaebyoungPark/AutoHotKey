@@ -17,7 +17,6 @@
 
 #Include PowerSavingMode.ahk
 
-#Include InUdemy_SpacebarToLButton.ahk
 
 ;======================================
 ;Test
@@ -73,6 +72,7 @@
 
 #Include VC_SelectLine.ahk
 
+
 ;================================블렌더===========================
 #Include Blender/Blender_Shift+Num.ahk
 #Include Blender/Blender_CameraFix.ahk
@@ -99,7 +99,11 @@
 ;#Include AutoSwitchToEng.ahk
 
 
-
+;=======================================
+;Udemy
+;=======================================
+#Include Udemy_PlayMousePosition.ahk
+#Include Udemy_BlockNumberKeys.ahk
 
 
 ;======================================

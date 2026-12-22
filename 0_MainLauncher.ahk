@@ -11,7 +11,7 @@ MainRunning := false
 TargetScripts := [
     A_ScriptDir "\0_Main.ahk",
     ;A_ScriptDir "\0_Ctrl_With_Numpad.ahk",
-    A_ScriptDir "\0_Udemy_PlayMousePosition.ahk"
+    
 ]
 
 soundDir := A_ScriptDir "\Sounds\"

@@ -94,15 +94,18 @@ if WinActive("ahk_exe GOM64.EXE") {
         return
     }
 
-    ; [6] Visual Studio 특정 기능
-    if WinActive("ahk_exe devenv.exe") || WinActive("ahk_exe Code.exe") {
-        if (elapsed >= 200 && elapsed < 550) {
-            ToolTip "Header"
-            SetTimer(() => ToolTip(), -600)
-            Send "^!{F12}"
-            return
-        }
+; [6] Visual Studio / VS Code / Rider 특정 기능
+if WinActive("ahk_exe devenv.exe")
+    || WinActive("ahk_exe Code.exe")
+    || WinActive("ahk_exe rider64.exe") {
+
+    if (elapsed >= 200 && elapsed < 550) {
+        ToolTip "Header"
+        SetTimer(() => ToolTip(), -600)
+        Send "^!{F12}"
+        return
     }
+}
     
     ; [7] Unreal Engine 특정 기능 (Content Drawer 열기)
     isUnrealMouseOver := false
@@ -255,13 +258,15 @@ if (isUnrealMouseOver) {
     }
 }
 
-; [8] Visual Studio / VS Code (마우스 위치 기준 안전 활성화 + Ctrl + / 주석 토글)
-if WinActive("ahk_exe devenv.exe") 
-    || WinActive("ahk_exe Code.exe") 
-    || InStr(mouseTitle, "Visual Studio") 
-    || InStr(mouseTitle, "Visual Studio Code") {
-    
-    ; ⚠️ 안전 장치: 커서가 있는 창을 확실히 클릭해서 활성화
+; [8] Visual Studio / VS Code / Rider
+if WinActive("ahk_exe devenv.exe")
+    || WinActive("ahk_exe Code.exe")
+    || WinActive("ahk_exe rider64.exe")
+    || InStr(mouseTitle, "Visual Studio")
+    || InStr(mouseTitle, "Visual Studio Code")
+    || InStr(mouseTitle, "Rider") {
+
+    ; 커서가 있는 창을 확실히 클릭해서 활성화
     EnsureWindowActive(mouseHwnd)
 
     if (elapsed < 200) {

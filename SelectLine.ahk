@@ -8,6 +8,7 @@ global LStartTime := 0
 ; 아래 환경에서만 Alt + 좌클릭 기능 활성화
 ;
 ; - Visual Studio
+; - Rider
 ; - 메모장
 ; - VS Code
 ; - 제목에 "Visual Studio" 포함된 창
@@ -23,6 +24,7 @@ IsSelectLineTarget()
     title := WinGetTitle(hwnd)
 
     return WinActive("ahk_exe devenv.exe")
+        || WinActive("ahk_exe rider64.exe")
         || WinActive("ahk_exe notepad.exe")
         || WinActive("ahk_exe Code.exe")
         || InStr(title, "Visual Studio")
@@ -36,8 +38,6 @@ IsSelectLineTarget()
 ~!LButton::
 {
     global LStartTime
-
-
 
     LStartTime := A_TickCount
 }
