@@ -184,17 +184,52 @@ NumpadMult:: {
 ; [CapsLock + 알파벳/숫자 단축키]
 ; (capsComboUsed, capsHeld, capsPrev, actionToken 은 0_Func_Modules.ahk 에 선언됨)
 ; ==================================================
-*CapsLock:: {
+;*CapsLock:: {
+;    global capsComboUsed, capsHeld, capsPrev
+;    if capsHeld
+;        return
+;    capsHeld := true
+;    capsComboUsed := false
+;    capsPrev := GetKeyState("CapsLock", "T")
+;    SetCapsLockState(!capsPrev)
+;
+;    SetTimer(CheckAndTurnOffCapsLock, 0)
+;}
+
+
+;-------------------------------------------------------------------
+; *CapsLock 을 사용하다가, 언리얼에디터에서 대소문자변경에 차질이 생겨 아래 CapsDown으로 개편함. 문제는 아직 보이지 않으나, 
+; 문제 발생시 일단 위의 *CapsLock으로 돌아가고 이것을 주석처리. 
+
+CapsDown(isNative) {
     global capsComboUsed, capsHeld, capsPrev
     if capsHeld
         return
     capsHeld := true
     capsComboUsed := false
-    capsPrev := GetKeyState("CapsLock", "T")
-    SetCapsLockState(!capsPrev)
+    state := GetKeyState("CapsLock", "T")
+
+    if isNative {
+        ; 원래 키가 이미 전환했으므로 이전 상태는 반대값
+        capsPrev := !state
+    } else {
+        capsPrev := state
+        SetCapsLockState(!state)
+    }
 
     SetTimer(CheckAndTurnOffCapsLock, 0)
 }
+
+; 언리얼/UEFN: 원래 CapsLock 입력을 그대로 전달
+#HotIf WinActive("ahk_class UnrealWindow")
+~*CapsLock:: CapsDown(true)
+
+; 그 외 프로그램: 기존 방식
+#HotIf
+*CapsLock:: CapsDown(false)
+
+;-------------------------------------------------------------------
+
 
 *CapsLock up:: {
     global capsHeld
