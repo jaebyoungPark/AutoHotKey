@@ -1,28 +1,36 @@
-﻿#Requires AutoHotkey v2.0
+﻿^+!x:: {
+    global blockedFile, downloadsDir
+    mergedCount := SyncFromLatestDownload(downloadsDir, blockedFile)
+    CleanDuplicateDownload(downloadsDir, "youtube_blocked_nicknames")
+    CleanDuplicateDownload(downloadsDir, "youtube_blocked_nicknames_ONLY")
+    if (mergedCount >= 0)
+        ShowToast("동기화 및 중복 파일 정리 완료 (신규 " . mergedCount . "개)")
+}
 
-; [핵심] 오토핫키 파일과 분리되어 닉네임만 모아둘 텍스트 파일 이름
-blockedFile := A_Desktop . "\my_youtube_blocked_nicknames.txt"
+CleanDuplicateDownload(dlDir, baseName) {
+    latestPath := ""
+    latestTime := ""
+    canonical := dlDir . "\" . baseName . ".txt"
 
-; 단축키: Ctrl + Shift + X
-^+x:: {
-    global blockedFile
-    
-    nick := Trim(A_Clipboard)
-    if (nick = "") {
-        MsgBox("클립보드에 복사된 텍스트가 없습니다. 유튜브 닉네임을 복사한 후 단축키를 눌러주세요.")
-        return
-    }
-
-    ; 텍스트 파일이 이미 존재한다면 중복 체크
-    if FileExist(blockedFile) {
-        existingContent := FileRead(blockedFile, "UTF-8")
-        if InStr(existingContent, nick) {
-            MsgBox("이미 차단 목록에 있는 닉네임입니다: " . nick)
-            return
+    ; baseName.txt 와 baseName (1).txt 등만 정확히 매칭
+    loop files, dlDir . "\" . baseName . "*.txt", "F" {
+        if !(A_LoopFileName = baseName . ".txt" || RegExMatch(A_LoopFileName, "^" . baseName . " \(\d+\)\.txt$"))
+            continue
+        if (latestTime = "" || A_LoopFileTimeModified > latestTime) {
+            latestTime := A_LoopFileTimeModified
+            latestPath := A_LoopFileFullPath
         }
     }
 
-    ; 바탕화면에 순수 닉네임만 적힐 텍스트 파일에 추가
-    FileAppend(nick . "`n", blockedFile, "UTF-8")
-    MsgBox("차단 목록에 추가되었습니다: " . nick)
+    if (latestPath = "")
+        return
+
+    if (latestPath != canonical) {
+        FileMove(latestPath, canonical, true)
+    }
+
+    loop files, dlDir . "\" . baseName . " (*).txt", "F" {
+        if RegExMatch(A_LoopFileName, "^" . baseName . " \(\d+\)\.txt$")
+            FileDelete(A_LoopFileFullPath)
+    }
 }

@@ -270,9 +270,16 @@ if WinActive("ahk_exe devenv.exe")
     EnsureWindowActive(mouseHwnd)
 
     if (elapsed < 200) {
-        ToolTip "💬 주석 토글 (Ctrl + /)"
-        SetTimer(() => ToolTip(), -600)
-        Send "^/"
+        if WinActive("ahk_exe rider64.exe") || InStr(mouseTitle, "Rider") {
+            ToolTip "💬 Rider: 블록 주석 토글 (Ctrl + Shift + /)"
+            SetTimer(() => ToolTip(), -600)
+            Send "^+/"
+        }
+        else {
+            ToolTip "💬 주석 토글 (Ctrl + /)"
+            SetTimer(() => ToolTip(), -600)
+            Send "^/"
+        }
     }
     else if (elapsed < 600) {
         ToolTip "Def"

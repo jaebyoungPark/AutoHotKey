@@ -1,9 +1,9 @@
 ﻿#Requires AutoHotkey v2
 
 ; -----------------------------------------------------------------
-; 활성 창이 Visual Studio('devenv.exe')이면서, 동시에 블렌더가 아닐 때만 작동
+; 활성 창이 Visual Studio 또는 Rider일 때만 작동
 ; -----------------------------------------------------------------
-#HotIf WinActive("ahk_exe devenv.exe") and !WinActive("ahk_exe blender.exe")
+#HotIf (WinActive("ahk_exe devenv.exe") || WinActive("ahk_exe rider64.exe")) && !WinActive("ahk_exe blender.exe")
 
 $^1::
 {
@@ -28,4 +28,18 @@ $^1::
     }
 }
 
-#HotIf ; HotIf 조건 초기화
+#HotIf
+
+;이거 함수이름까지 출력되는 AB_LOG 사용 기본 로직임. 
+
+;#define LOG_CALLINFO ANSI_TO_TCHAR(__FUNCTION__)
+;#define AB_LOG(LogCat, Verbosity, Format, ...) \
+;do \
+;{ \
+;    if (GWorld && GWorld->IsGameWorld()) \
+;    { \
+;        UE_LOG(LogCat, Verbosity, TEXT("%-70s %s"), \
+;        LOG_CALLINFO, \
+;        *FString::Printf(Format, ##__VA_ARGS__)); \
+;    } \
+;} while(0)

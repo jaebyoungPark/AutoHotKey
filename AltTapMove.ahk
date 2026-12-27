@@ -49,6 +49,7 @@ $!a::
 }
 
 
+
 ; ==============================
 ; Alt + D
 ; ==============================
@@ -67,24 +68,13 @@ $!d::
         Send "{Right}"
         SetTimer(() => ToolTip(), -1000)
     }
-    ; 3. Visual Studio
-    else if WinActive("ahk_exe devenv.exe")
-    {
-        try focusedHwnd := ControlGetFocus("A")
-        if !focusedHwnd
-            focusedHwnd := WinGetID("A")
-
-        SetEnglishMode(focusedHwnd)
-
-        Sleep(50)
-        Send "!" . "d"
-    }
-    ; 4. 그 외
+    ; 3. 그 외
     else
     {
         Send "!" . "d"
     }
 }
+
 
 
 ; ==============================

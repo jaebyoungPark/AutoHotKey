@@ -201,7 +201,7 @@ Numpad3:: {
 ;3::
 ;Numpad3:: {
 ;    CapsCombo()
-;    OpenSite("3", "Udemy|유데미", "https://www.udemy.com/")
+;    OpenSite("3", "Udemy", "https://www.udemy.com/")
 ;}
 
 4::
@@ -213,7 +213,7 @@ Numpad4:: {
 5::
 Numpad5:: {
     CapsCombo()
-    OpenSite("5", "치지직|CHZZK", "https://chzzk.naver.com/")
+    OpenSite("5", "치지직", "https://chzzk.naver.com/")
 }
 
 6::
@@ -225,7 +225,7 @@ Numpad6:: {
 7::
 Numpad7:: {
     CapsCombo()
-    OpenSite("7", "GOOGLE|구글", "https://www.google.com/")
+    OpenSite("7", "Google", "https://www.google.com/")
 }
 
 8::

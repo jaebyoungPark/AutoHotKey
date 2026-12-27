@@ -185,3 +185,6 @@
 #Include Win+F.ahk
 #Include Win+QW.ahk
 #Include Win+V.ahk
+
+#Include Window/#1.ahk
+#Include Window/#2.ahk
