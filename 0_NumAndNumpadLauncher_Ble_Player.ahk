@@ -182,9 +182,12 @@ NumpadMult:: {
 1::
 Numpad1:: {
     CapsCombo()
-    ActivateOrCycleEx("ahk_exe i)blender.exe ahk_class GHOST_WindowClass", "blender.exe", false)
+    ActivateOrCycleEx(
+        "ahk_exe blender.exe",
+        "E:\Programs\blender.exe",
+        false
+    )
 }
-
 2::
 Numpad2:: {
     CapsCombo()
@@ -212,7 +215,7 @@ Numpad4:: {
 5::
 Numpad5:: {
     CapsCombo()
-    OpenSite("5", "치지직", "https://chzzk.naver.com/")
+    OpenSite("5", "CHZZK", "https://chzzk.naver.com/")
 }
 
 6::

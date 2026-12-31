@@ -259,7 +259,7 @@ Numpad4:: {
 5::
 Numpad5:: {
     CapsCombo()
-    OpenSite("5", "치지직", "https://chzzk.naver.com/")
+    OpenSite("5", "CHZZK", "https://chzzk.naver.com/")
 }
 
 6::
