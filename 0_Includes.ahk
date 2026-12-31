@@ -4,11 +4,11 @@
 
 ;Include 0_NumAndNumpadLauncher_UEFN_v2.ahk
 
-#Include 0_NumAndNumpadLauncher_Blender_v2.ahk
+;#Include 0_NumAndNumpadLauncher_Blender_v2.ahk
 
 ;#Include 0_NumAndNumpadLauncher_STT.ahk
 
-;#Include 0_NumAndNumpadLauncher_Ble_Player.ahk
+#Include 0_NumAndNumpadLauncher_Ble_Player.ahk
 
 
 ;======================================

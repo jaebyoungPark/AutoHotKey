@@ -12,7 +12,13 @@ $^+=:: {
         return
     }
 
-    ; [2] 마우스 아래 창 활성화
+    ; [2] 팟플레이어 예외 처리
+    if (WinActive("ahk_class PotPlayer64") || WinActive("ahk_exe PotPlayer64.exe")) {
+        SendInput("^!{Right}")
+        return
+    }
+
+    ; [3] 마우스 아래 창 활성화
     MouseGetPos ,, &mouseHwnd
 
     if WinExist("ahk_id " mouseHwnd) {

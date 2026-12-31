@@ -15,11 +15,21 @@ HandleTimedHotkey(keyName)
     if (elapsed <= 250)
     {
         ; [1] GOM64
-        if WinActive("ahk_exe GOM64.EXE")
+        if WinActive("ahk_exe GOM643.EXE")
         {
             SendInput "{Blind}^+{Left}"
             return
         }
+; [2] PotPlayer
+else if (WinActive("ahk_class PotPlayer64") || WinActive("ahk_exe PotPlayer64.exe"))
+{
+    SendInput "^!{Left}"
+
+    ToolTip("PotPlayer: Ctrl + Alt + Left")
+    SetTimer(() => ToolTip(), -1000)
+
+    return
+}
         ; [2] Visual Studio / VS Code / Rider
         else if (
             WinActive("ahk_exe devenv.exe")
